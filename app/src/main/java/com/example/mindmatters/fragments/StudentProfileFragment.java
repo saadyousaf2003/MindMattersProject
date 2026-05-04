@@ -30,7 +30,7 @@ public class StudentProfileFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_student_profile_placeholder, container, false);
+        return inflater.inflate(R.layout.fragment_student_profile, container, false);
     }
 
     @Override
@@ -96,7 +96,7 @@ public class StudentProfileFragment extends Fragment {
     private void openEditProfile() {
         requireActivity().getSupportFragmentManager()
                 .beginTransaction()
-                .replace(R.id.student_fragment_container, new EditProfileFragment())
+                .replace(R.id.student_fragment_container, new StudentEditProfileFragment())
                 .addToBackStack(null)
                 .commit();
     }
@@ -104,7 +104,7 @@ public class StudentProfileFragment extends Fragment {
     private void openAppointmentHistory() {
         requireActivity().getSupportFragmentManager()
                 .beginTransaction()
-                .replace(R.id.student_fragment_container, new AppointmentHistoryFragment())
+                .replace(R.id.student_fragment_container, new StudentAppointmentHistoryFragment())
                 .addToBackStack(null)
                 .commit();
     }

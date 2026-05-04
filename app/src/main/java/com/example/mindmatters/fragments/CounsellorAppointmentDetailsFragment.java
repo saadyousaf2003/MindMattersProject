@@ -34,6 +34,7 @@ public class CounsellorAppointmentDetailsFragment extends Fragment {
         return fragment;
     }
 
+    // Required empty constructor for fragment recreation.
     public CounsellorAppointmentDetailsFragment() {}
 
     @Nullable
@@ -43,6 +44,7 @@ public class CounsellorAppointmentDetailsFragment extends Fragment {
     }
 
     @Override
+    // Binds the selected appointment into the placeholder detail actions.
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         if (getArguments() == null) return;
@@ -62,25 +64,20 @@ public class CounsellorAppointmentDetailsFragment extends Fragment {
                 appointment.getStartTime(),
                 appointment.getEndTime()
         ));
-        modeText.setText("Meeting mode: " + appointment.getMeetingMode());
-        presessionButton.setText("View pre-session intake form");
-        presessionButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                getResources().getColor(R.color.counsellor_primary_button, requireContext().getTheme())));
-        presessionButton.setOnClickListener(v -> db.collection("appointments").document(appointment.getAppointmentId()).get()
-                .addOnSuccessListener(document -> {
-                    String intake = document.getString("intakeForm");
-                    new android.app.AlertDialog.Builder(requireContext())
-                            .setTitle("Pre-Session Intake Form")
-                            .setMessage(intake == null || intake.isEmpty() ? "No intake form submitted yet." : intake)
-                            .setPositiveButton("OK", null)
-                            .show();
-                }));
+        modeText.setText(appointment.getMeetingMode());
+
         cancelButton.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
                 .setTitle("Cancel Appointment")
                 .setMessage("Are you sure you want to cancel your appointment with " + displayStudentName + "?")
                 .setPositiveButton("Yes", (dialog, which) -> cancelAppointment(appointment))
                 .setNegativeButton("Go Back", null)
                 .show());
+
+        presessionButton.setText("View pre-session intake form");
+        presessionButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                getResources().getColor(R.color.counsellor_primary_button, requireContext().getTheme())));
+        String appointmentId = appointment.getAppointmentId();
+        presessionButton.setOnClickListener(v -> openIntakeForm(appointmentId));
     }
 
     private void cancelAppointment(Appointment appointment) {
@@ -97,8 +94,23 @@ public class CounsellorAppointmentDetailsFragment extends Fragment {
         }
 
         Toast.makeText(requireContext(), "Appointment cancelled.", Toast.LENGTH_SHORT).show();
-        if (getActivity() instanceof CounsellorHomeActivity) {
-            ((CounsellorHomeActivity) getActivity()).openAppointmentsTab();
-        }
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            if (getActivity() instanceof CounsellorHomeActivity) {
+                ((CounsellorHomeActivity) getActivity()).openAppointmentsTab();
+            }
+        }, 500);
+    }
+
+    private void openIntakeForm(String appointmentId) {
+        if (appointmentId == null || appointmentId.isEmpty()) return;
+        db.collection("appointments").document(appointmentId).get()
+                .addOnSuccessListener(document -> {
+                    String intake = document.getString("intakeForm");
+                    new android.app.AlertDialog.Builder(requireContext())
+                            .setTitle("Pre-Session Intake Form")
+                            .setMessage(intake == null || intake.isEmpty() ? "No intake form submitted yet." : intake)
+                            .setPositiveButton("OK", null)
+                            .show();
+                });
     }
 }

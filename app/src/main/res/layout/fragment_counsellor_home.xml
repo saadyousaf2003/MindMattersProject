@@ -36,18 +36,6 @@
             android:textStyle="bold"
             android:layout_marginBottom="16dp" />
 
-        <TextView
-            android:id="@+id/counsellor_profile_prompt"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:background="@drawable/counsellor_round_banner"
-            android:padding="12dp"
-            android:text="Complete your profile so students can learn more about you."
-            android:textColor="@android:color/white"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
         <ProgressBar
             android:id="@+id/availability_progress"
             android:layout_width="wrap_content"

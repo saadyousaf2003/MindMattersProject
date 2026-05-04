@@ -15,14 +15,13 @@ import com.example.mindmatters.classes.Counsellor;
 
 /**
  * Detail fragment that shows the full student-facing profile and schedule for a counsellor.
- * Outstanding issues: this screen still uses placeholder data since counsellors can't choose their availability yet.
  */
-public class CounsellorDetailsFragment extends Fragment {
+public class StudentCounsellorDetailsFragment extends Fragment {
     private static final String ARG_COUNSELLOR = "arg_counsellor";
 
     // Packs a counsellor into a details fragment instance.
-    public static CounsellorDetailsFragment newInstance(Counsellor counsellor) {
-        CounsellorDetailsFragment fragment = new CounsellorDetailsFragment();
+    public static StudentCounsellorDetailsFragment newInstance(Counsellor counsellor) {
+        StudentCounsellorDetailsFragment fragment = new StudentCounsellorDetailsFragment();
         Bundle args = new Bundle();
         args.putSerializable(ARG_COUNSELLOR, counsellor);
         fragment.setArguments(args);
@@ -30,14 +29,14 @@ public class CounsellorDetailsFragment extends Fragment {
     }
 
     // Required empty constructor for fragment recreation.
-    public CounsellorDetailsFragment() {
+    public StudentCounsellorDetailsFragment() {
     }
 
     @Nullable
     @Override
     // Inflates the counsellor details layout.
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_counsellor_details, container, false);
+        return inflater.inflate(R.layout.fragment_student_counsellor_details, container, false);
     }
 
     @Override

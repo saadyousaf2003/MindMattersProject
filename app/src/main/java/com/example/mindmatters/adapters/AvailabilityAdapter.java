@@ -37,7 +37,7 @@ public class AvailabilityAdapter extends RecyclerView.Adapter<AvailabilityAdapte
     @NonNull
     @Override
     public AvailabilityViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_availability_card, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_counsellor_availability_card, parent, false);
         return new AvailabilityViewHolder(view);
     }
 

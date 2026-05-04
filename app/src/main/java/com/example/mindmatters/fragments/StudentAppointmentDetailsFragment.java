@@ -1,8 +1,6 @@
 package com.example.mindmatters.fragments;
 
 import android.app.AlertDialog;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,7 +9,6 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 import com.example.mindmatters.utils.AppointmentHistoryHelper;
-import com.google.firebase.firestore.DocumentSnapshot;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -27,7 +24,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
  * Detail fragment for a booked appointment and its follow-up actions.
  * Outstanding issues: pre-session form actions are placeholders only. opens to LUMS website for now.
  */
-public class AppointmentDetailsFragment extends Fragment
+public class StudentAppointmentDetailsFragment extends Fragment
 {
     private static final String ARG_COUNSELLOR_NAME = "arg_counsellor_name";
     private static final String ARG_APPOINTMENT_DATE = "arg_appointment_date";
@@ -37,10 +34,10 @@ public class AppointmentDetailsFragment extends Fragment
     private static final String ARG_APPOINTMENT_ID = "arg_appointment_id";
     private static final String ARG_STUDENT_LOCK_ID = "arg_student_lock_id";
     private static final String ARG_COUNSELLOR = "arg_counsellor";
-
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
-    public static AppointmentDetailsFragment newInstance(Appointment appointment) {
-        AppointmentDetailsFragment fragment = new AppointmentDetailsFragment();
+
+    public static StudentAppointmentDetailsFragment newInstance(Appointment appointment) {
+        StudentAppointmentDetailsFragment fragment = new StudentAppointmentDetailsFragment();
         Bundle args = new Bundle();
         args.putString(ARG_COUNSELLOR_NAME, appointment.getCounsellorName());
         args.putString(ARG_APPOINTMENT_DATE, appointment.getAppointmentDate());
@@ -55,14 +52,14 @@ public class AppointmentDetailsFragment extends Fragment
     }
 
     // Required empty constructor for fragment recreation.
-    public AppointmentDetailsFragment() {
+    public StudentAppointmentDetailsFragment() {
     }
 
     @Nullable
     @Override
     // Inflates the appointment details layout.
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_appointment_details, container, false);
+        return inflater.inflate(R.layout.fragment_student_appointment_details, container, false);
     }
 
     @Override
@@ -92,9 +89,6 @@ public class AppointmentDetailsFragment extends Fragment
                 args.getString(ARG_END_TIME, "")
         ));
         modeText.setText("Meeting mode: " + args.getString(ARG_MEETING_MODE, ""));
-
-
-
 
         cancelButton.setOnClickListener(v ->
         {
@@ -130,9 +124,11 @@ public class AppointmentDetailsFragment extends Fragment
             db.collection("student_booking_locks").document(studentLockId).delete();
         }
         Toast.makeText(requireContext(), "Appointment cancelled.", Toast.LENGTH_SHORT).show();
-        if (getActivity() instanceof StudentHomeActivity) {
-            ((StudentHomeActivity) getActivity()).openAppointmentsTab();
-        }
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            if (getActivity() instanceof StudentHomeActivity) {
+                ((StudentHomeActivity) getActivity()).openAppointmentsTab();
+            }
+        }, 500);
     }
 
     private void rescheduleAppointment(String appointmentId, String studentLockId, Bundle args) {

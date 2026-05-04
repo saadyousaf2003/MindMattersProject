@@ -22,18 +22,18 @@ import java.util.Map;
 /**
  * Edit profile screen: lets students update their display name in Firestore.
  */
-public class EditProfileFragment extends Fragment {
+public class StudentEditProfileFragment extends Fragment {
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private final FirebaseAuth auth = FirebaseAuth.getInstance();
     private EditText editName;
 
-    public EditProfileFragment() {}
+    public StudentEditProfileFragment() {}
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_edit_profile, container, false);
+        return inflater.inflate(R.layout.fragment_student_edit_profile, container, false);
     }
 
     @Override

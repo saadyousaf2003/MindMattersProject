@@ -51,7 +51,7 @@ public class Counsellor extends User {
 
     // Convenience wrappers used by the current UI to reach profile and schedule data.
     public String getBio() {
-        return bio == null || bio.isEmpty() ? "Bio coming soon." : bio;
+        return bio;
     }
 
     public void setBio(String bio) {
@@ -59,7 +59,7 @@ public class Counsellor extends User {
     }
 
     public String getSpeciality() {
-        return speciality == null || speciality.isEmpty() ? "General Support" : speciality;
+        return speciality;
     }
 
     public void setSpeciality(String speciality) {
@@ -90,32 +90,17 @@ public class Counsellor extends User {
         this.gender = gender;
     }
 
-    public boolean isSupportsOnline() {
-        return getSchedule().isSupportsOnline();
-    }
-
-    public void setSupportsOnline(boolean supportsOnline) {
-        getSchedule().setSupportsOnline(supportsOnline);
-    }
-
-    public boolean isSupportsInPerson() {
-        return getSchedule().isSupportsInPerson();
-    }
-
-    public void setSupportsInPerson(boolean supportsInPerson) {
-        getSchedule().setSupportsInPerson(supportsInPerson);
-    }
-
     public List<AvailableSlot> getAvailableSlots() {
         return getSchedule().getAvailableSlots();
     }
 
-    public void setAvailableSlots(List<AvailableSlot> availableSlots) {
-        getSchedule().setAvailableSlots(availableSlots);
-    }
 
     public boolean canAcceptBookings() {
         return getSchedule().canAcceptBookings();
+    }
+
+    public boolean canTrackAppointment(Appointment appointment) {
+        return appointment != null && appointment.belongsToCounsellor(getUserId()) && appointment.isBooked();
     }
 
     public List<String> getAvailableMeetingModes() {

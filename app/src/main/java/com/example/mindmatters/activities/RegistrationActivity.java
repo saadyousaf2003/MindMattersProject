@@ -133,12 +133,9 @@ public class RegistrationActivity extends AppCompatActivity {
                                         User user;
                                         if ("counsellor".equals(type)) {
                                             Counsellor counsellor = new Counsellor(firebaseUser.getUid(), fullname, email);
-                                            counsellor.setBio("Counsellor profile setup in progress.");
-                                            counsellor.setSpeciality("Student Wellbeing");
+                                            counsellor.setBio("");
+                                            counsellor.setSpeciality("");
                                             counsellor.setYearsExperience(1);
-                                            counsellor.setSupportsOnline(true);
-                                            counsellor.setSupportsInPerson(true);
-                                            counsellor.setAvailableSlots(buildDefaultCounsellorSlots());
                                             user = counsellor;
                                         } else {
                                             Student student = new Student(firebaseUser.getUid(), fullname, email);
@@ -177,12 +174,4 @@ public class RegistrationActivity extends AppCompatActivity {
         });
     }
 
-    // Builds default sample slots for a new counsellor account.
-    private List<AvailableSlot> buildDefaultCounsellorSlots() {
-        List<AvailableSlot> defaultSlots = new ArrayList<>();
-        defaultSlots.add(new AvailableSlot("TUESDAY", "1:00 PM", "2:00 PM"));
-        defaultSlots.add(new AvailableSlot("TUESDAY", "6:00 PM", "7:00 PM"));
-        defaultSlots.add(new AvailableSlot("FRIDAY", "12:00 PM", "1:00 PM"));
-        return defaultSlots;
-    }
 }

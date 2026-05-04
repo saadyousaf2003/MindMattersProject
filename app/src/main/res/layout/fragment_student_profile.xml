@@ -2,23 +2,21 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F0F4F8"
-    android:orientation="vertical">
+    android:background="@android:color/white"
+    android:orientation="vertical"
+    android:padding="20dp">
 
-    <!-- Top bar - scales with system font -->
     <TextView
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="MindMatters"
         android:textColor="#3A7C98"
-        android:textSize="26sp"
+        android:textSize="28sp"
         android:textStyle="bold"
         android:paddingStart="20dp"
         android:paddingTop="20dp"
-        android:paddingBottom="10dp"
-        android:background="@android:color/white"/>
+        android:paddingBottom="10dp" />
 
-    <!-- Profile banner -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -56,7 +54,6 @@
             android:layout_marginTop="2dp"/>
     </LinearLayout>
 
-    <!-- Scrollable menu -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"

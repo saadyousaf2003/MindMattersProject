@@ -13,10 +13,10 @@ import androidx.fragment.app.Fragment;
 import com.example.mindmatters.R;
 import com.example.mindmatters.classes.Appointment;
 import com.example.mindmatters.classes.Counsellor;
-import com.example.mindmatters.fragments.AppointmentDetailsFragment;
-import com.example.mindmatters.fragments.AppointmentsFragment;
-import com.example.mindmatters.fragments.BookingFragment;
-import com.example.mindmatters.fragments.CounsellorDetailsFragment;
+import com.example.mindmatters.fragments.StudentAppointmentDetailsFragment;
+import com.example.mindmatters.fragments.StudentAppointmentsFragment;
+import com.example.mindmatters.fragments.StudentBookingFragment;
+import com.example.mindmatters.fragments.StudentCounsellorDetailsFragment;
 import com.example.mindmatters.fragments.StudentHomeFragment;
 import com.example.mindmatters.fragments.StudentProfileFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -49,7 +49,7 @@ public class StudentHomeActivity extends AppCompatActivity {
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.navigation_appointments) {
-                replaceTopLevelFragment(new AppointmentsFragment());
+                replaceTopLevelFragment(new StudentAppointmentsFragment());
                 return true;
             } else if (itemId == R.id.navigation_profile) {
                 replaceTopLevelFragment(new StudentProfileFragment());
@@ -76,17 +76,17 @@ public class StudentHomeActivity extends AppCompatActivity {
 
     // Opens the booking fragment for a counsellor.
     public void openBooking(Counsellor counsellor) {
-        openDetailFragment(BookingFragment.newInstance(counsellor));
+        openDetailFragment(StudentBookingFragment.newInstance(counsellor));
     }
 
     // Opens the counsellor details fragment.
     public void openCounsellorDetails(Counsellor counsellor) {
-        openDetailFragment(CounsellorDetailsFragment.newInstance(counsellor));
+        openDetailFragment(StudentCounsellorDetailsFragment.newInstance(counsellor));
     }
 
     // Opens the appointment details fragment.
     public void openAppointmentDetails(Appointment appointment) {
-        openDetailFragment(AppointmentDetailsFragment.newInstance(appointment));
+        openDetailFragment(StudentAppointmentDetailsFragment.newInstance(appointment));
     }
 
     // Switches the UI to the appointments tab.

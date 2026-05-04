@@ -38,7 +38,7 @@ import java.util.Map;
  * Student booking fragment that lets a user choose a meeting mode and a weekly time slot for a counsellor.
  * Outstanding issues: rescheduling reuse, loading states, and old Firestore counsellor records are not fully handled.
  */
-public class BookingFragment extends Fragment {
+public class StudentBookingFragment extends Fragment {
     private static final String ARG_COUNSELLOR = "arg_counsellor";
 
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -53,8 +53,8 @@ public class BookingFragment extends Fragment {
     private Button confirmBookingButton;
 
     // Packs a counsellor into a booking fragment instance.
-    public static BookingFragment newInstance(Counsellor counsellor) {
-        BookingFragment fragment = new BookingFragment();
+    public static StudentBookingFragment newInstance(Counsellor counsellor) {
+        StudentBookingFragment fragment = new StudentBookingFragment();
         Bundle args = new Bundle();
         args.putSerializable(ARG_COUNSELLOR, counsellor);
         fragment.setArguments(args);
@@ -62,14 +62,14 @@ public class BookingFragment extends Fragment {
     }
 
     // Required empty constructor for fragment recreation.
-    public BookingFragment() {
+    public StudentBookingFragment() {
     }
 
     @Nullable
     @Override
     // Inflates the booking layout.
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_booking, container, false);
+        return inflater.inflate(R.layout.fragment_student_booking, container, false);
     }
 
     @Override
@@ -216,6 +216,23 @@ public class BookingFragment extends Fragment {
         DocumentReference studentLockRef = db.collection("student_booking_locks").document(studentLockId);
         confirmBookingButton.setEnabled(false);
 
+        db.collection("users").document(studentId).get()
+                .addOnSuccessListener(document ->
+                        saveBooking(appointmentRef, studentLockRef, appointmentId, studentId,
+                                document.getString("name"), studentLockId, selectedSlot, meetingMode))
+                .addOnFailureListener(e ->
+                        saveBooking(appointmentRef, studentLockRef, appointmentId, studentId,
+                                "", studentLockId, selectedSlot, meetingMode));
+    }
+
+    private void saveBooking(DocumentReference appointmentRef,
+                             DocumentReference studentLockRef,
+                             String appointmentId,
+                             String studentId,
+                             String studentName,
+                             String studentLockId,
+                             StudentBookingUtils.DisplaySlot selectedSlot,
+                             String meetingMode) {
         db.runTransaction(transaction -> {
             if (transaction.get(appointmentRef).exists()) {
                 throw new IllegalStateException("This slot has already been booked.");
@@ -227,6 +244,7 @@ public class BookingFragment extends Fragment {
             Appointment appointment = new Appointment();
             appointment.setAppointmentId(appointmentId);
             appointment.setStudentId(studentId);
+            appointment.setStudentName(studentName);
             appointment.setCounsellorId(counsellor.getUserId());
             appointment.setCounsellorName(counsellor.getName());
             appointment.setCounsellorSpeciality(counsellor.getSpeciality());

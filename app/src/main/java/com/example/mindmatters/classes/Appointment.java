@@ -11,6 +11,7 @@ import java.io.Serializable;
 public class Appointment implements Serializable {
     private String appointmentId;
     private String studentId;
+    private String studentName;
     private String counsellorId;
     private String counsellorName;
     private String counsellorSpeciality;
@@ -42,6 +43,14 @@ public class Appointment implements Serializable {
 
     public void setStudentId(String studentId) {
         this.studentId = studentId;
+    }
+
+    public String getStudentName() {
+        return studentName;
+    }
+
+    public void setStudentName(String studentName) {
+        this.studentName = studentName;
     }
 
     public String getCounsellorId() {
@@ -135,6 +144,10 @@ public class Appointment implements Serializable {
     // Checks whether this appointment belongs to a given student.
     public boolean belongsToStudent(String studentId) {
         return studentId != null && studentId.equals(this.studentId);
+    }
+
+    public boolean belongsToCounsellor(String counsellorId) {
+        return counsellorId != null && counsellorId.equals(this.counsellorId);
     }
 
     // Checks whether this appointment uses the same date and time block.

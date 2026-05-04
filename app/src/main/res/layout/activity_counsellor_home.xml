@@ -1,23 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation = "vertical"
-    android:padding="35dp"
-    android:gravity="center"
-    tools:context=".activities.LoginActivity">
+    android:background="@android:color/white"
+    android:orientation="vertical">
 
-    <TextView
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/counsellor_fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/counsellor_bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Counsellor Home Page"
-        android:textSize="37sp"
-        android:textAlignment="center"
-        android:textColor="#3A7C98"
-        android:textStyle="bold">
-    </TextView>
-
+        android:background="@color/counsellor_primary"
+        app:itemIconTint="@color/counsellor_nav_colors"
+        app:itemTextColor="@color/counsellor_nav_colors"
+        app:labelVisibilityMode="unlabeled"
+        app:menu="@menu/student_bottom_nav_menu" />
 </LinearLayout>

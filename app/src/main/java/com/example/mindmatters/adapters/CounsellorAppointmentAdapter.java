@@ -14,16 +14,13 @@ import com.example.mindmatters.classes.Appointment;
 import com.example.mindmatters.utils.StudentBookingUtils;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * RecyclerView adapter that renders upcoming counsellor appointments as simple cards.
  */
 public class CounsellorAppointmentAdapter extends RecyclerView.Adapter<CounsellorAppointmentAdapter.AppointmentViewHolder> {
     private final List<Appointment> appointments = new ArrayList<>();
-    private final Map<String, String> studentNames = new HashMap<>();
     private final AppointmentActionListener listener;
 
     // Stores the callback used when a card action is pressed.
@@ -31,12 +28,10 @@ public class CounsellorAppointmentAdapter extends RecyclerView.Adapter<Counsello
         this.listener = listener;
     }
 
-    // Replaces the adapter data with a fresh appointment list and student name map.
-    public void submitList(List<Appointment> updatedAppointments, Map<String, String> updatedStudentNames) {
+    // Replaces the adapter data with a fresh appointment list.
+    public void submitList(List<Appointment> updatedAppointments) {
         appointments.clear();
         appointments.addAll(updatedAppointments);
-        studentNames.clear();
-        studentNames.putAll(updatedStudentNames);
         notifyDataSetChanged();
     }
 
@@ -52,7 +47,7 @@ public class CounsellorAppointmentAdapter extends RecyclerView.Adapter<Counsello
     // Binds one appointment into the card row.
     public void onBindViewHolder(@NonNull AppointmentViewHolder holder, int position) {
         Appointment appointment = appointments.get(position);
-        String studentName = studentNames.get(appointment.getStudentId());
+        String studentName = appointment.getStudentName();
         holder.studentNameText.setText("Student: " + (studentName == null || studentName.isEmpty() ? appointment.getStudentId() : studentName));
         holder.dateText.setText(appointment.getStartTime() + " - " + appointment.getEndTime());
         holder.monthText.setText(appointment.getAppointmentDate().substring(5, 7));

@@ -29,9 +29,8 @@ import java.util.List;
 
 /**
  * Student tab fragment that loads and displays upcoming booked appointments from Firestore.
- * Outstanding issues: it currently shows only booked future-style entries and has no past-history section.
  */
-public class AppointmentsFragment extends Fragment {
+public class StudentAppointmentsFragment extends Fragment {
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private final FirebaseAuth auth = FirebaseAuth.getInstance();
     private AppointmentAdapter adapter;
@@ -39,14 +38,14 @@ public class AppointmentsFragment extends Fragment {
     private TextView emptyText;
 
     // Required empty constructor for fragment recreation.
-    public AppointmentsFragment() {
+    public StudentAppointmentsFragment() {
     }
 
     @Nullable
     @Override
-    // Inflates the appointments tab layout.
+    // Inflates the student appointments tab layout.
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_appointments, container, false);
+        return inflater.inflate(R.layout.fragment_student_appointments, container, false);
     }
 
     @Override

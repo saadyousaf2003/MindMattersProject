@@ -61,13 +61,13 @@ public class CounsellorAppointmentHistoryFragment extends Fragment {
                 .whereEqualTo("counsellorId", uid)
                 .get()
                 .addOnSuccessListener(snapshots -> {
+                    progressBar.setVisibility(View.GONE);
                     List<Map<String, Object>> items = new ArrayList<>();
 
                     for (QueryDocumentSnapshot doc : snapshots) {
                         String status = doc.getString("status");
                         if ("completed".equals(status)) {
-                            Map<String, Object> data = doc.getData();
-                            items.add(data);
+                            items.add(doc.getData());
                         }
                     }
 
@@ -78,7 +78,12 @@ public class CounsellorAppointmentHistoryFragment extends Fragment {
                         return dateB.compareTo(dateA);
                     });
 
-                    loadStudentNames(items);
+                    if (items.isEmpty()) {
+                        emptyText.setVisibility(View.VISIBLE);
+                    } else {
+                        CounsellorAppointmentHistoryAdapter adapter = new CounsellorAppointmentHistoryAdapter(items);
+                        recyclerView.setAdapter(adapter);
+                    }
                 })
                 .addOnFailureListener(e -> {
                     progressBar.setVisibility(View.GONE);
@@ -87,40 +92,5 @@ public class CounsellorAppointmentHistoryFragment extends Fragment {
                             "Failed to load history: " + e.getMessage(),
                             Toast.LENGTH_LONG).show();
                 });
-    }
-
-    private void loadStudentNames(List<Map<String, Object>> items) {
-        if (items.isEmpty()) {
-            progressBar.setVisibility(View.GONE);
-            emptyText.setVisibility(View.VISIBLE);
-            return;
-        }
-
-        final int[] remaining = {items.size()};
-        for (Map<String, Object> item : items) {
-            Object studentIdValue = item.get("studentId");
-            if (!(studentIdValue instanceof String) || ((String) studentIdValue).isEmpty()) {
-                finishStudentNameLoad(items, --remaining[0]);
-                continue;
-            }
-
-            String studentId = (String) studentIdValue;
-            db.collection("users").document(studentId).get()
-                    .addOnSuccessListener(document -> {
-                        String name = document.getString("name");
-                        if (name != null && !name.isEmpty()) {
-                            item.put("studentName", name);
-                        }
-                        finishStudentNameLoad(items, --remaining[0]);
-                    })
-                    .addOnFailureListener(e -> finishStudentNameLoad(items, --remaining[0]));
-        }
-    }
-
-    private void finishStudentNameLoad(List<Map<String, Object>> items, int remaining) {
-        if (remaining > 0) return;
-        progressBar.setVisibility(View.GONE);
-        recyclerView.setAdapter(new CounsellorAppointmentHistoryAdapter(items));
-        emptyText.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

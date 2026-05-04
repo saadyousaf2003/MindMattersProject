@@ -35,7 +35,7 @@ public class AppointmentHistoryAdapter extends RecyclerView.Adapter<AppointmentH
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_appointment_history, parent, false);
+                .inflate(R.layout.item_student_appointment_history, parent, false);
         return new ViewHolder(v);
     }
 

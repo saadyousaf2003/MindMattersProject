@@ -140,7 +140,7 @@ public class StudentHomeFragment extends Fragment {
 
     private void showFilterDialog() {
         View dialogView = LayoutInflater.from(requireContext())
-                .inflate(R.layout.dialog_filter_counsellors, null);
+                .inflate(R.layout.dialog_student_filter_counsellors, null);
 
         CheckBox cbOnline = dialogView.findViewById(R.id.filter_online);
         CheckBox cbInPerson = dialogView.findViewById(R.id.filter_in_person);

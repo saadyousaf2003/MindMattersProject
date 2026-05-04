@@ -5,10 +5,7 @@
     android:layout_height="match_parent"
     android:background="@android:color/white"
     android:orientation="vertical"
-    android:paddingStart="20dp"
-    android:paddingTop="22dp"
-    android:paddingEnd="20dp"
-    android:paddingBottom="12dp">
+    android:padding="20dp">
 
     <TextView
         android:layout_width="wrap_content"
@@ -101,7 +98,7 @@
         android:layout_marginTop="12dp"
         android:layout_weight="1"
         android:paddingBottom="12dp"
-        tools:listitem="@layout/item_counsellor_card" />
+        tools:listitem="@layout/item_student_counsellor_card" />
 
     <TextView
         android:id="@+id/empty_counsellors_text"

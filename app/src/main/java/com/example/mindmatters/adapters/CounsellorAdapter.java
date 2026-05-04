@@ -39,7 +39,7 @@ public class CounsellorAdapter extends RecyclerView.Adapter<CounsellorAdapter.Co
     @Override
     // Inflates a counsellor summary card.
     public CounsellorViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_counsellor_card, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_student_counsellor_card, parent, false);
         return new CounsellorViewHolder(view);
     }
 

@@ -43,7 +43,7 @@ public class BookingSlotAdapter extends RecyclerView.Adapter<BookingSlotAdapter.
     @Override
     // Inflates a slot row for the booking list.
     public SlotViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_slot_card, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_student_slot_card, parent, false);
         return new SlotViewHolder(view);
     }
 

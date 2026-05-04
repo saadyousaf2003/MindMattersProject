@@ -21,13 +21,30 @@ public class AppointmentHistoryHelper {
                     data.put("archivedAt", Timestamp.now());
                     data.put("originalAppointmentId", appointmentDocId);
 
-                    db.collection("appointment_history")
-                            .add(data)
-                            .addOnSuccessListener(ref ->
-                                    db.collection("appointments")
-                                            .document(appointmentDocId)
-                                            .delete());
+                    Object studentId = data.get("studentId");
+                    if (studentId instanceof String && !((String) studentId).isEmpty()) {
+                        db.collection("users").document((String) studentId).get()
+                                .addOnSuccessListener(userDoc -> {
+                                    String studentName = userDoc.getString("name");
+                                    if (studentName != null && !studentName.isEmpty()) {
+                                        data.put("studentName", studentName);
+                                    }
+                                    saveHistoryAndDeleteAppointment(appointmentDocId, data);
+                                })
+                                .addOnFailureListener(e -> saveHistoryAndDeleteAppointment(appointmentDocId, data));
+                    } else {
+                        saveHistoryAndDeleteAppointment(appointmentDocId, data);
+                    }
                 });
+    }
+
+    private static void saveHistoryAndDeleteAppointment(String appointmentDocId, Map<String, Object> data) {
+        db.collection("appointment_history")
+                .add(data)
+                .addOnSuccessListener(ref ->
+                        db.collection("appointments")
+                                .document(appointmentDocId)
+                                .delete());
     }
 
     /**
